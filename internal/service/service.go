@@ -8,19 +8,19 @@ import (
 )
 
 func MorseIdintification(s string) string {
-	ruAlphabet := "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧЫЬЪЭЮабвгдеёжзийклмнопрстуфхцчыьъэюя"
+	morseSymbols := ".- "
 	if len(s) < 1 {
 		fmt.Println("Invalid input!")
 		return ""
 	}
-	if strings.ContainsAny(s, ruAlphabet) {
-		updS := morse.ToMorse(s)
-		return updS
-	}
 
-	if strings.Trim(s, ".- ") == "" {
+	if strings.Trim(s, morseSymbols) == "" {
 		updS := morse.ToText(s)
 		return updS
+	} else if strings.Trim(s, morseSymbols) != "" {
+		updS := morse.ToMorse(s)
+		return updS
+	} else {
+		return ""
 	}
-	return ""
 }
